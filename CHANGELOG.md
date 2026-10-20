@@ -9,6 +9,18 @@ for fixes.
 
 ---
 
+## 0.5.0
+
+- **Mac and Windows ship together again.** 0.4.0 was released for Windows only. This
+  version has the same features and comes with Mac and Windows downloads in one release.
+  Mac users who stayed on 0.3.0 get the 0.4.0 changes below.
+- **Git LFS is found when you open the app from Finder.** macOS gives an app opened from
+  Finder a shorter PATH than your terminal has, without Homebrew's folders, so Doctor said
+  "Git LFS is not working here" even with git-lfs installed. Shipyard now adds those
+  folders itself.
+
+---
+
 ## 0.4.0
 
 - **Far less text on every screen.** Preflight is now one line per problem instead of a
