@@ -9,6 +9,35 @@ for fixes.
 
 ---
 
+## 0.7.0
+
+Fixes from the first real Windows build driven by an AI agent.
+
+- **Builds from a commit fetch git submodules.** `shipyard build --ref` checked out the
+  commit but left submodules empty, so Unity failed with "type or namespace not found".
+  Submodules are now fetched after every checkout and their commits are recorded with
+  the build. Doctor checks that a submodule that still has to be fetched can be reached.
+- **Compile errors name the file.** Each C# compiler error is reported as an error with
+  its file, line and code, and the build fails as `compile-failed` with the first errors
+  listed, instead of "Open the file" with no file.
+- **Only game files make a project dirty.** By default only changes under `Assets/`,
+  `Packages/` and `ProjectSettings/` count, and the refusal lists the files. Set
+  `dirtyPaths` in `publish.config.json` to change this.
+- **Builds Unity changes are no longer marked dirty.** Whether a build had uncommitted
+  changes is now read before Unity starts.
+- **`shipyard builds` shows this project only.** `--all` shows every project, `--latest`
+  the newest build per platform, and `nextVersion` the next version to use.
+- **`shipyard build-all`** builds every platform this machine can make, with its DLC, at
+  one version.
+- **On Windows, `shipyard` is only `shipyard.cmd`.** 0.6.0 also put an extensionless
+  script there, which Python's `shutil.which` found and could not run. In Git Bash,
+  type `shipyard.cmd`.
+- **The Windows installer says** that programs already open need a restart to find
+  `shipyard`, and shows its full path.
+- **`Shipyard.exe --help` no longer opens the app.** It points you to `shipyard`.
+- **Both machines in a handoff need 0.7.0.** 0.6.0 cannot read a build that records
+  submodules, or a `publish.config.json` that sets `dirtyPaths`.
+
 ## 0.6.0
 
 - **`shipyard` comes with the app.** The command-line tool is now inside the installed
