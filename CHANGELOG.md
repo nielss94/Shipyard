@@ -9,6 +9,36 @@ for fixes.
 
 ---
 
+## 0.6.0
+
+- **`shipyard` comes with the app.** The command-line tool is now inside the installed
+  app and runs without Node. The Windows installer puts it on your PATH. On a Mac, use
+  **Help → The shipyard command**. `shipyard --version` names the app version it belongs to.
+- **Made for scripts and AI agents.** Every command takes `--json` and prints one result
+  object. Exit codes mean something: 0 done, 1 failed, 2 wrong command line, 3 a person has
+  to act (Steam sign-in, a Steam Guard code), 4 busy (Unity has the project open, or another
+  Shipyard job is running). `shipyard skill show` prints a guide for an agent, and
+  `shipyard skill install claude` adds it to a project as a Claude Code skill.
+- **Nothing waits for a keyboard.** If an upload would stop at a Steam Guard prompt,
+  Shipyard stops it and names the command a person must run.
+- **Safer from the command line.** `publish` shows what it will upload and needs `--yes`,
+  refuses `default` and any branch not in `publish.config.json`, and can publish exact builds
+  by id. `build` refuses uncommitted changes unless you pass `--allow-dirty`, and refuses to
+  start while the Unity editor has the project open.
+- **The app and the command line share settings**, so the builder account you set in the
+  app is the one `shipyard publish` uses. They also share one job lock, so a build started
+  in one is seen by the other.
+- **`doctor --for build:windows`** answers one question: can this machine do that? A
+  platform this machine can never build no longer makes `doctor` fail.
+- **New commands:** `shipyard builds` lists stored builds, `shipyard status` says whether a
+  job is running.
+- **Easier to use.** Closed projects can be opened again from the start screen. Keyboard
+  focus is visible everywhere. Disabled buttons say why in plain text. Deleting a template
+  or cancelling a job asks for a second click. The build version starts at your newest
+  build's version. The live log keeps scrolling on long builds. Faint text has more contrast.
+- **Fixed:** with a Git ref filled in, the Build screen warned that uncommitted changes
+  would be lost. They are not: a ref builds in a separate copy.
+
 ## 0.5.0
 
 - **Mac and Windows ship together again.** 0.4.0 was released for Windows only. This

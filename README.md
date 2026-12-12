@@ -249,6 +249,24 @@ Publishing everything in one go is the only way to be sure that doesn't happen.
 
 ---
 
+## 🤖 From the terminal, or an AI agent
+
+Everything the app does, the `shipyard` command does too. It comes with the app: the Windows installer puts it on your PATH, and on a Mac you choose **Help → The shipyard command → Install**.
+
+```bash
+shipyard doctor --for build:windows --json                  # can this machine build Windows?
+shipyard build --profile windows --app-version 0.4.0 --json
+shipyard builds --json                                      # the new build's id
+shipyard publish --build <id> --branch beta --dry-run --json
+shipyard publish --build <id> --branch beta --yes --json
+```
+
+Every command answers with one JSON object, and its exit code says what to do next: **0** carry on, **1** failed (the JSON says how to fix it), **2** wrong command line, **3** a person has to act (Steam sign-in, a Steam Guard code), **4** busy (Unity has the project open, or another job is running). Nothing ever waits for a keyboard.
+
+Working with an AI agent? `shipyard skill show` prints a short guide for it, and `shipyard skill install claude` adds that guide to your project as a Claude Code skill.
+
+---
+
 ## 🧯 When something goes wrong
 
 **1. Start with Doctor.** Every problem it finds comes with what it means and how to fix it. Most things end here.
